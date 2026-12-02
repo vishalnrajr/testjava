@@ -22,11 +22,6 @@ pipeline {
                 echo 'Compiling and executing JUnit tests'
                 bat 'mvn clean package'
             }
-            post {
-                always {
-                    junit '**/target/surefire-reports/*.xml'
-                }
-            }
         }
         stage('SonarQube Analysis') {
             steps {
